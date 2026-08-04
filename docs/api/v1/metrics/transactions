@@ -1,0 +1,92 @@
+{
+ "available": true,
+ "total_transactions": 603375,
+ "value_eth": {
+  "total": 167185.404634934,
+  "nonzero_count": 426037,
+  "zero_value_count": 177338,
+  "distribution": {
+   "count": 426037,
+   "min": 0.0,
+   "max": 11918.048342,
+   "mean": 0.39242,
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0,
+   "p95": 0.076271,
+   "stdev": 33.953428
+  }
+ },
+ "gas_price_gwei": {
+  "count": 603375,
+  "min": 0.053595,
+  "max": 595.441073,
+  "mean": 0.354666,
+  "median": 0.127182,
+  "p25": 0.101468,
+  "p75": 0.156945,
+  "p95": 2.06797,
+  "stdev": 2.01221
+ },
+ "priority_fee_gwei": {
+  "count": 559909,
+  "min": 0.0,
+  "max": 595.319901,
+  "mean": 0.226869,
+  "median": 0.005396,
+  "p25": 0.005,
+  "p75": 0.016187,
+  "p95": 2.0,
+  "stdev": 1.567229
+ },
+ "input_size_bytes": {
+  "count": 603375,
+  "min": 0.0,
+  "max": 153570.0,
+  "mean": 343.830999,
+  "median": 0.0,
+  "p25": 0.0,
+  "p75": 68.0,
+  "p95": 1092.0,
+  "stdev": 2839.349308
+ },
+ "type_distribution": [
+  {
+   "type": 2,
+   "label": "EIP-1559 동적수수료 (Type 2)",
+   "count": 552072,
+   "share": 0.914973
+  },
+  {
+   "type": 0,
+   "label": "Legacy (Type 0)",
+   "count": 42954,
+   "share": 0.07119
+  },
+  {
+   "type": 4,
+   "label": "EIP-7702 위임 (Type 4)",
+   "count": 5806,
+   "share": 0.009623
+  },
+  {
+   "type": 3,
+   "label": "EIP-4844 블롭 (Type 3)",
+   "count": 2031,
+   "share": 0.003366
+  },
+  {
+   "type": 1,
+   "label": "EIP-2930 액세스리스트 (Type 1)",
+   "count": 512,
+   "share": 0.000849
+  }
+ ],
+ "interaction_mix": {
+  "contract_creation": 227,
+  "contract_call": 189564,
+  "plain_transfer": 413584,
+  "contract_call_share": 0.314173,
+  "creation_share": 0.000376
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "count": 30,
+ "items": [
+  {
+   "event_id": 30,
+   "occurred_at": "2026-08-04T08:44:21+00:00",
+   "severity": "INFO",
+   "component": "collector",
+   "code": "RUN_FINISHED",
+   "message": "수집 완료 status=success blocks=1077 tx=468585 (88.9s)",
+   "detail": "{\"run_id\": \"run_20260804T084252Z_4f60d3\", \"failed_blocks\": []}"
+  },
+  {
+   "event_id": 29,
+   "occurred_at": "2026-08-04T05:07:34+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C6",
+   "message": "지표 엔진 응답: 스냅샷 산출 700.0ms · 미산출 지표 0개",
+   "detail": "{\"elapsed_ms\": 700.0, \"null_metrics\": []}"
+  },
+  {
+   "event_id": 28,
+   "occurred_at": "2026-08-04T05:07:34+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C5",
+   "message": "수집 성공률: 최근 5회 평균 RPC 성공률 100.0% · 실패 실행 0건 (하한 95%)",
+   "detail": "{\"avg_success_rate\": 1.0, \"failed_runs\": [], \"recent\": [{\"run_id\": \"run_20260804T050722Z_cdf704\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 5, \"tx_collected\": 2611, \"duration_sec\": 0.972}, {\"run_id\": \"bfl_20260804T050722Z_cf526c\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 75, \"tx_collected\": 32707, \"duration_sec\": 6.413}, {\"run_id\": \"run_20260804T050621Z_43db0d\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 120, \"tx_collected\": 46511, \"duration_sec\": 9.431}, {\"run_id\": \"run_20260804T042703Z_952afc\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 60, \"tx_collected\": 21497, \"duration_sec\": 4.793}, {\"run_id\": \"run_20260804T041507Z_d2e1a5\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 80, \"tx_collected\": 31464, \"duration_sec\": 6.11}]}"
+  },
+  {
+   "event_id": 27,
+   "occurred_at": "2026-08-04T05:07:34+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C4",
+   "message": "저장소 건전성: 정상 · 블록 340 / 트랜잭션 134,790건 적재",
+   "detail": "{\"pragma_integrity_check\": \"ok\", \"orphan_transactions\": 0, \"tx_count_mismatch\": [], \"parent_hash_chain_breaks\": [], \"missing_blocks\": [], \"counts\": {\"blocks\": 340, \"transactions\": 134790, \"runs\": 5, \"events\": 23, \"snapshots\": 3}, \"db_size_bytes\": 73953280}"
+  },
+  {
+   "event_id": 26,
+   "occurred_at": "2026-08-04T05:07:34+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C3",
+   "message": "수집 무결성: 결측 블록 없음 · 블록 연결성 정상",
+   "detail": "{\"missing_count\": 0, \"missing_sample\": [], \"chain_breaks\": []}"
+  },
+  {
+   "event_id": 25,
+   "occurred_at": "2026-08-04T05:07:34+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C2",
+   "message": "데이터 신선도: 최신 저장 블록 #25,679,345 · 체인 헤드 대비 4블록 / 57초 지연 (임계 300초)",
+   "detail": "{\"head\": 25679349, \"stored_head\": 25679345, \"lag_blocks\": 4, \"lag_sec\": 57}"
+  },
+  {
+   "event_id": 24,
+   "occurred_at": "2026-08-04T05:07:34+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C1",
+   "message": "RPC 엔드포인트 가용성: 가용 5/5 · 평균 응답 367.3ms",
+   "detail": "[{\"endpoint\": \"publicnode\", \"status\": \"OK\", \"latency_ms\": 107.7, \"head\": 25679349}, {\"endpoint\": \"drpc\", \"status\": \"OK\", \"latency_ms\": 85.0, \"head\": 25679349}, {\"endpoint\": \"flashbots\", \"status\": \"OK\", \"latency_ms\": 540.1, \"head\": 25679349}, {\"endpoint\": \"1rpc\", \"status\": \"OK\", \"latency_ms\": 516.6, \"head\": 25679349}, {\"endpoint\": \"meowrpc\", \"status\": \"OK\", \"latency_ms\": 587.0, \"head\": 25679349}]"
+  },
+  {
+   "event_id": 23,
+   "occurred_at": "2026-08-04T05:07:29+00:00",
+   "severity": "INFO",
+   "component": "collector",
+   "code": "BACKFILL_FINISHED",
+   "message": "백필 완료 blocks=75 tx=32707 잔여결측=0",
+   "detail": "{\"run_id\": \"bfl_20260804T050722Z_cf526c\", \"failed\": []}"
+  },
+  {
+   "event_id": 22,
+   "occurred_at": "2026-08-04T05:07:22+00:00",
+   "severity": "INFO",
+   "component": "collector",
+   "code": "RUN_FINISHED",
+   "message": "수집 완료 status=success blocks=5 tx=2611 (1.0s)",
+   "detail": "{\"run_id\": \"run_20260804T050722Z_cdf704\", \"failed_blocks\": []}"
+  },
+  {
+   "event_id": 21,
+   "occurred_at": "2026-08-04T05:06:35+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C6",
+   "message": "지표 엔진 응답: 스냅샷 산출 519.0ms · 미산출 지표 0개",
+   "detail": "{\"elapsed_ms\": 519.0, \"null_metrics\": []}"
+  },
+  {
+   "event_id": 20,
+   "occurred_at": "2026-08-04T05:06:35+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C5",
+   "message": "수집 성공률: 최근 3회 평균 RPC 성공률 100.0% · 실패 실행 0건 (하한 95%)",
+   "detail": "{\"avg_success_rate\": 1.0, \"failed_runs\": [], \"recent\": [{\"run_id\": \"run_20260804T050621Z_43db0d\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 120, \"tx_collected\": 46511, \"duration_sec\": 9.431}, {\"run_id\": \"run_20260804T042703Z_952afc\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 60, \"tx_collected\": 21497, \"duration_sec\": 4.793}, {\"run_id\": \"run_20260804T041507Z_d2e1a5\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 80, \"tx_collected\": 31464, \"duration_sec\": 6.11}]}"
+  },
+  {
+   "event_id": 19,
+   "occurred_at": "2026-08-04T05:06:35+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C4",
+   "message": "저장소 건전성: 정상 · 블록 260 / 트랜잭션 99,472건 적재",
+   "detail": "{\"pragma_integrity_check\": \"ok\", \"orphan_transactions\": 0, \"tx_count_mismatch\": [], \"parent_hash_chain_breaks\": [], \"missing_blocks\": [25679146, 25679147, 25679148, 25679149, 25679150, 25679151, 25679152, 25679153, 25679154, 25679155, 25679156, 25679157, 25679158, 25679159, 25679160, 25679161, 25679162, 25679163, 25679164, 25679165, 25679166, 25679167, 25679168, 25679169, 25679170, 25679171, 25679172, 25679173, 25679174, 25679175, 25679176, 25679177, 25679178, 25679179, 25679180, 25679181, 25679182, 25679183, 25679184, 25679185, 25679186, 25679187, 25679188, 25679189, 25679190, 25679191, 25679192, 25679193, 25679194, 25679195, 25679196, 25679197, 25679198, 25679199, 25679200, 25679201, 25679202, 25679203, 25679204, 25679205, 25679206, 25679207, 25679208, 25679209, 25679210, 25679211, 25679212, 25679213, 25679214, 25679215, 25679216, 25679217, 25679218, 25679219, 25679220], \"counts\": {\"blocks\": 260, \"transactions\": 99472, \"runs\": 3, \"events\": 15, \"snapshots\": 2}, \"db_size_bytes\": 54566912}"
+  },
+  {
+   "event_id": 18,
+   "occurred_at": "2026-08-04T05:06:35+00:00",
+   "severity": "WARN",
+   "component": "monitor",
+   "code": "CHECK_C3",
+   "message": "수집 무결성: 결측 블록 75개, parent_hash 단절 0건",
+   "detail": "{\"missing_count\": 75, \"missing_sample\": [25679146, 25679147, 25679148, 25679149, 25679150, 25679151, 25679152, 25679153, 25679154, 25679155, 25679156, 25679157, 25679158, 25679159, 25679160, 25679161, 25679162, 25679163, 25679164, 25679165], \"chain_breaks\": []}"
+  },
+  {
+   "event_id": 17,
+   "occurred_at": "2026-08-04T05:06:35+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C2",
+   "message": "데이터 신선도: 최신 저장 블록 #25,679,340 · 체인 헤드 대비 4블록 / 59초 지연 (임계 300초)",
+   "detail": "{\"head\": 25679344, \"stored_head\": 25679340, \"lag_blocks\": 4, \"lag_sec\": 59}"
+  },
+  {
+   "event_id": 16,
+   "occurred_at": "2026-08-04T05:06:35+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C1",
+   "message": "RPC 엔드포인트 가용성: 가용 5/5 · 평균 응답 421.8ms",
+   "detail": "[{\"endpoint\": \"publicnode\", \"status\": \"OK\", \"latency_ms\": 102.1, \"head\": 25679344}, {\"endpoint\": \"drpc\", \"status\": \"OK\", \"latency_ms\": 89.8, \"head\": 25679344}, {\"endpoint\": \"flashbots\", \"status\": \"OK\", \"latency_ms\": 592.9, \"head\": 25679344}, {\"endpoint\": \"1rpc\", \"status\": \"OK\", \"latency_ms\": 533.0, \"head\": 25679344}, {\"endpoint\": \"meowrpc\", \"status\": \"OK\", \"latency_ms\": 791.1, \"head\": 25679344}]"
+  },
+  {
+   "event_id": 15,
+   "occurred_at": "2026-08-04T05:06:31+00:00",
+   "severity": "INFO",
+   "component": "collector",
+   "code": "RUN_FINISHED",
+   "message": "수집 완료 status=success blocks=120 tx=46511 (9.4s)",
+   "detail": "{\"run_id\": \"run_20260804T050621Z_43db0d\", \"failed_blocks\": []}"
+  },
+  {
+   "event_id": 14,
+   "occurred_at": "2026-08-04T04:27:11+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C6",
+   "message": "지표 엔진 응답: 스냅샷 산출 254.2ms · 미산출 지표 0개",
+   "detail": "{\"elapsed_ms\": 254.2, \"null_metrics\": []}"
+  },
+  {
+   "event_id": 13,
+   "occurred_at": "2026-08-04T04:27:11+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C5",
+   "message": "수집 성공률: 최근 2회 평균 RPC 성공률 100.0% · 실패 실행 0건 (하한 95%)",
+   "detail": "{\"avg_success_rate\": 1.0, \"failed_runs\": [], \"recent\": [{\"run_id\": \"run_20260804T042703Z_952afc\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 60, \"tx_collected\": 21497, \"duration_sec\": 4.793}, {\"run_id\": \"run_20260804T041507Z_d2e1a5\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 80, \"tx_collected\": 31464, \"duration_sec\": 6.11}]}"
+  },
+  {
+   "event_id": 12,
+   "occurred_at": "2026-08-04T04:27:11+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C4",
+   "message": "저장소 건전성: 정상 · 블록 140 / 트랜잭션 52,961건 적재",
+   "detail": "{\"pragma_integrity_check\": \"ok\", \"orphan_transactions\": 0, \"tx_count_mismatch\": [], \"parent_hash_chain_breaks\": [], \"missing_blocks\": [], \"counts\": {\"blocks\": 140, \"transactions\": 52961, \"runs\": 2, \"events\": 8, \"snapshots\": 1}, \"db_size_bytes\": 28950528}"
+  },
+  {
+   "event_id": 11,
+   "occurred_at": "2026-08-04T04:27:11+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C3",
+   "message": "수집 무결성: 결측 블록 없음 · 블록 연결성 정상",
+   "detail": "{\"missing_count\": 0, \"missing_sample\": [], \"chain_breaks\": []}"
+  },
+  {
+   "event_id": 10,
+   "occurred_at": "2026-08-04T04:27:11+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C2",
+   "message": "데이터 신선도: 최신 저장 블록 #25,679,145 · 체인 헤드 대비 3블록 / 48초 지연 (임계 300초)",
+   "detail": "{\"head\": 25679148, \"stored_head\": 25679145, \"lag_blocks\": 3, \"lag_sec\": 48}"
+  },
+  {
+   "event_id": 9,
+   "occurred_at": "2026-08-04T04:27:11+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C1",
+   "message": "RPC 엔드포인트 가용성: 가용 5/5 · 평균 응답 426.4ms",
+   "detail": "[{\"endpoint\": \"publicnode\", \"status\": \"OK\", \"latency_ms\": 106.9, \"head\": 25679148}, {\"endpoint\": \"drpc\", \"status\": \"OK\", \"latency_ms\": 102.0, \"head\": 25679148}, {\"endpoint\": \"flashbots\", \"status\": \"OK\", \"latency_ms\": 573.8, \"head\": 25679148}, {\"endpoint\": \"1rpc\", \"status\": \"OK\", \"latency_ms\": 510.0, \"head\": 25679148}, {\"endpoint\": \"meowrpc\", \"status\": \"OK\", \"latency_ms\": 839.2, \"head\": 25679148}]"
+  },
+  {
+   "event_id": 8,
+   "occurred_at": "2026-08-04T04:27:08+00:00",
+   "severity": "INFO",
+   "component": "collector",
+   "code": "RUN_FINISHED",
+   "message": "수집 완료 status=success blocks=60 tx=21497 (4.8s)",
+   "detail": "{\"run_id\": \"run_20260804T042703Z_952afc\", \"failed_blocks\": []}"
+  },
+  {
+   "event_id": 7,
+   "occurred_at": "2026-08-04T04:25:21+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C6",
+   "message": "지표 엔진 응답: 스냅샷 산출 149.3ms · 미산출 지표 0개",
+   "detail": "{\"elapsed_ms\": 149.3, \"null_metrics\": []}"
+  },
+  {
+   "event_id": 6,
+   "occurred_at": "2026-08-04T04:25:21+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C5",
+   "message": "수집 성공률: 최근 1회 평균 RPC 성공률 100.0% · 실패 실행 0건 (하한 95%)",
+   "detail": "{\"avg_success_rate\": 1.0, \"failed_runs\": [], \"recent\": [{\"run_id\": \"run_20260804T041507Z_d2e1a5\", \"status\": \"success\", \"rpc_success_rate\": 1.0, \"blocks_collected\": 80, \"tx_collected\": 31464, \"duration_sec\": 6.11}]}"
+  },
+  {
+   "event_id": 5,
+   "occurred_at": "2026-08-04T04:25:21+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C4",
+   "message": "저장소 건전성: 정상 · 블록 80 / 트랜잭션 31,464건 적재",
+   "detail": "{\"pragma_integrity_check\": \"ok\", \"orphan_transactions\": 0, \"tx_count_mismatch\": [], \"parent_hash_chain_breaks\": [], \"missing_blocks\": [], \"counts\": {\"blocks\": 80, \"transactions\": 31464, \"runs\": 1, \"events\": 1, \"snapshots\": 0}, \"db_size_bytes\": 17190912}"
+  },
+  {
+   "event_id": 4,
+   "occurred_at": "2026-08-04T04:25:21+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C3",
+   "message": "수집 무결성: 결측 블록 없음 · 블록 연결성 정상",
+   "detail": "{\"missing_count\": 0, \"missing_sample\": [], \"chain_breaks\": []}"
+  },
+  {
+   "event_id": 3,
+   "occurred_at": "2026-08-04T04:25:21+00:00",
+   "severity": "WARN",
+   "component": "monitor",
+   "code": "CHECK_C2",
+   "message": "데이터 신선도: 최신 저장 블록 #25,679,085 · 체인 헤드 대비 54블록 / 657초 지연 (임계 300초)",
+   "detail": "{\"head\": 25679139, \"stored_head\": 25679085, \"lag_blocks\": 54, \"lag_sec\": 657}"
+  },
+  {
+   "event_id": 2,
+   "occurred_at": "2026-08-04T04:25:21+00:00",
+   "severity": "INFO",
+   "component": "monitor",
+   "code": "CHECK_C1",
+   "message": "RPC 엔드포인트 가용성: 가용 5/5 · 평균 응답 402.8ms",
+   "detail": "[{\"endpoint\": \"publicnode\", \"status\": \"OK\", \"latency_ms\": 114.3, \"head\": 25679139}, {\"endpoint\": \"drpc\", \"status\": \"OK\", \"latency_ms\": 100.2, \"head\": 25679139}, {\"endpoint\": \"flashbots\", \"status\": \"OK\", \"latency_ms\": 610.2, \"head\": 25679139}, {\"endpoint\": \"1rpc\", \"status\": \"OK\", \"latency_ms\": 588.2, \"head\": 25679138}, {\"endpoint\": \"meowrpc\", \"status\": \"OK\", \"latency_ms\": 601.3, \"head\": 25679139}]"
+  },
+  {
+   "event_id": 1,
+   "occurred_at": "2026-08-04T04:15:13+00:00",
+   "severity": "INFO",
+   "component": "collector",
+   "code": "RUN_FINISHED",
+   "message": "수집 완료 status=success blocks=80 tx=31464 (6.1s)",
+   "detail": "{\"run_id\": \"run_20260804T041507Z_d2e1a5\", \"failed_blocks\": []}"
+  }
+ ]
+}

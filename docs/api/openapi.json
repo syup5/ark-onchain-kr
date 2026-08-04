@@ -1,0 +1,676 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "아크포인트 온체인 지표 API",
+  "description": "이더리움 메인넷(Layer 1) 공개 RPC로 수집·정규화한 블록/트랜잭션 데이터를 기반으로 네트워크·수수료·트랜잭션·주소 지표를 제공하는 REST API.\n\n- **대상 체인**: 이더리움 메인넷 (Ethereum Mainnet, chainId=1, Layer 1)\n- **발주기관**: 주식회사 아크포인트 (192-87-02536)\n- **수행기관**: 프리콕\n- **데이터 원천**: 공개 JSON-RPC 엔드포인트 (인증키 불요)\n- **단위 규약**: 금액=ETH, 가스가격=Gwei, 시각=ISO8601(UTC/KST 병기)\n",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "시스템"
+    ],
+    "summary": "헬스체크",
+    "description": "서비스 가동 여부와 저장소 적재 현황을 반환한다.",
+    "operationId": "health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Api V1 Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "시스템"
+    ],
+    "summary": "헬스체크(로드밸런서용)",
+    "description": "서비스 가동 여부와 저장소 적재 현황을 반환한다.",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/chain/info": {
+   "get": {
+    "tags": [
+     "시스템"
+    ],
+    "summary": "대상 체인 정보",
+    "description": "계약상 확정된 대상 Layer 1 체인의 메타데이터.",
+    "operationId": "chain_info_api_v1_chain_info_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Chain Info Api V1 Chain Info Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/blocks/latest": {
+   "get": {
+    "tags": [
+     "블록"
+    ],
+    "summary": "최근 블록 목록",
+    "description": "정규화 저장된 최근 블록을 번호 내림차순으로 반환한다.",
+    "operationId": "blocks_latest_api_v1_blocks_latest_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "description": "반환할 블록 수",
+       "default": 20,
+       "title": "Limit"
+      },
+      "description": "반환할 블록 수"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Blocks Latest Api V1 Blocks Latest Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/blocks/{number}": {
+   "get": {
+    "tags": [
+     "블록"
+    ],
+    "summary": "블록 단건 조회",
+    "description": "블록 번호로 정규화 레코드를 조회한다.",
+    "operationId": "block_detail_api_v1_blocks__number__get",
+    "parameters": [
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     },
+     {
+      "name": "include_tx",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "description": "트랜잭션 목록 포함 여부",
+       "default": false,
+       "title": "Include Tx"
+      },
+      "description": "트랜잭션 목록 포함 여부"
+     },
+     {
+      "name": "tx_limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 50,
+       "title": "Tx Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Block Detail Api V1 Blocks  Number  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/summary": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "통합 지표 요약",
+    "description": "블록·트랜잭션·네트워크 3개 지표군 통합 요약. 대시보드의 기본 데이터원.",
+    "operationId": "metrics_summary_api_v1_metrics_summary_get",
+    "parameters": [
+     {
+      "name": "live",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "description": "true면 스냅샷 대신 즉시 재계산",
+       "default": false,
+       "title": "Live"
+      },
+      "description": "true면 스냅샷 대신 즉시 재계산"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Metrics Summary Api V1 Metrics Summary Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/blocks": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "블록 지표",
+    "description": "블록 생성 간격·가스 사용률·Base Fee·크기·소각량 통계.",
+    "operationId": "metrics_blocks_api_v1_metrics_blocks_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Metrics Blocks Api V1 Metrics Blocks Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/transactions": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "트랜잭션 지표",
+    "description": "전송량·수수료 분포·EIP-2718 타입 분포·컨트랙트 상호작용 구성.",
+    "operationId": "metrics_transactions_api_v1_metrics_transactions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Metrics Transactions Api V1 Metrics Transactions Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/network": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "네트워크 지표",
+    "description": "활성 주소·상위 주소·블록 제안자 집중도(HHI).",
+    "operationId": "metrics_network_api_v1_metrics_network_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Metrics Network Api V1 Metrics Network Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/timeseries": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "시계열 롤업",
+    "description": "지정 버킷 단위로 블록 지표를 롤업한 시계열.",
+    "operationId": "metrics_timeseries_api_v1_metrics_timeseries_get",
+    "parameters": [
+     {
+      "name": "bucket",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "집계 버킷: 1m | 5m | 15m",
+       "default": "1m",
+       "title": "Bucket"
+      },
+      "description": "집계 버킷: 1m | 5m | 15m"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Metrics Timeseries Api V1 Metrics Timeseries Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/series/blocks": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "블록 단위 원시 시계열",
+    "description": "차트 렌더링용 블록 단위 시계열(오름차순).",
+    "operationId": "metrics_block_series_api_v1_metrics_series_blocks_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 2000,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Metrics Block Series Api V1 Metrics Series Blocks Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/metrics/addresses/top": {
+   "get": {
+    "tags": [
+     "지표"
+    ],
+    "summary": "상위 주소",
+    "description": "트랜잭션 건수 기준 상위 발신/수신 주소.",
+    "operationId": "metrics_top_addresses_api_v1_metrics_addresses_top_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 10,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Metrics Top Addresses Api V1 Metrics Addresses Top Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ops/runs": {
+   "get": {
+    "tags": [
+     "운영"
+    ],
+    "summary": "수집 실행 이력",
+    "operationId": "ops_runs_api_v1_ops_runs_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 20,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Ops Runs Api V1 Ops Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ops/events": {
+   "get": {
+    "tags": [
+     "운영"
+    ],
+    "summary": "파이프라인 이벤트 로그",
+    "operationId": "ops_events_api_v1_ops_events_get",
+    "parameters": [
+     {
+      "name": "severity",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "INFO|WARN|ERROR|CRITICAL",
+       "title": "Severity"
+      },
+      "description": "INFO|WARN|ERROR|CRITICAL"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Ops Events Api V1 Ops Events Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/ops/integrity": {
+   "get": {
+    "tags": [
+     "운영"
+    ],
+    "summary": "저장소 무결성 검사",
+    "description": "결측 블록·고아 트랜잭션·parent_hash 연결성 검사 결과.",
+    "operationId": "ops_integrity_api_v1_ops_integrity_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Ops Integrity Api V1 Ops Integrity Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ },
+ "tags": [
+  {
+   "name": "시스템",
+   "description": "서비스 상태 및 대상 체인 정보"
+  },
+  {
+   "name": "블록",
+   "description": "정규화 저장된 블록 원장 조회"
+  },
+  {
+   "name": "지표",
+   "description": "수집 데이터 기반 산출 지표"
+  },
+  {
+   "name": "운영",
+   "description": "파이프라인 모니터링·무결성(유지보수 단계)"
+  }
+ ]
+}

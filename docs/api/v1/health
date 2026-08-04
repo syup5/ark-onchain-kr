@@ -1,0 +1,18 @@
+{
+ "status": "ok",
+ "service": "아크포인트 온체인 지표 API",
+ "version": "1.0.0",
+ "chain_id": 1,
+ "stored": {
+  "blocks": 1417,
+  "transactions": 603375,
+  "runs": 6,
+  "events": 30,
+  "snapshots": 4
+ },
+ "block_range": {
+  "from": 25679006,
+  "to": 25680422
+ },
+ "checked_at": "2026-08-04T14:42:15+00:00"
+}

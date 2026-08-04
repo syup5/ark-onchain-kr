@@ -1,0 +1,18 @@
+{
+ "chain_id": 1,
+ "key": "ethereum-mainnet",
+ "name": "Ethereum Mainnet",
+ "name_ko": "이더리움 메인넷",
+ "layer": "Layer 1",
+ "consensus": "Proof of Stake",
+ "native_symbol": "ETH",
+ "native_decimals": 18,
+ "explorer": "https://etherscan.io",
+ "rpc_spec": "https://ethereum.org/en/developers/docs/apis/json-rpc/",
+ "rpc_endpoint_count": 5,
+ "collect_policy": {
+  "block_window": 80,
+  "reorg_safety_depth": 3,
+  "include_transactions": true
+ }
+}

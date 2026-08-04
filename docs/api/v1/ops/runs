@@ -1,0 +1,83 @@
+{
+ "count": 6,
+ "items": [
+  {
+   "run_id": "run_20260804T084252Z_4f60d3",
+   "started_at": "2026-08-04T08:42:52+00:00",
+   "finished_at": "2026-08-04T08:44:21+00:00",
+   "status": "success",
+   "from_block": 25679006,
+   "to_block": 25680422,
+   "blocks_collected": 1077,
+   "tx_collected": 468585,
+   "rpc_success_rate": 0.9912,
+   "duration_sec": 88.945,
+   "error": null
+  },
+  {
+   "run_id": "run_20260804T050722Z_cdf704",
+   "started_at": "2026-08-04T05:07:22+00:00",
+   "finished_at": "2026-08-04T05:07:22+00:00",
+   "status": "success",
+   "from_block": 25679226,
+   "to_block": 25679345,
+   "blocks_collected": 5,
+   "tx_collected": 2611,
+   "rpc_success_rate": 1.0,
+   "duration_sec": 0.972,
+   "error": null
+  },
+  {
+   "run_id": "bfl_20260804T050722Z_cf526c",
+   "started_at": "2026-08-04T05:07:22+00:00",
+   "finished_at": "2026-08-04T05:07:29+00:00",
+   "status": "success",
+   "from_block": 25679146,
+   "to_block": 25679220,
+   "blocks_collected": 75,
+   "tx_collected": 32707,
+   "rpc_success_rate": 1.0,
+   "duration_sec": 6.413,
+   "error": null
+  },
+  {
+   "run_id": "run_20260804T050621Z_43db0d",
+   "started_at": "2026-08-04T05:06:22+00:00",
+   "finished_at": "2026-08-04T05:06:31+00:00",
+   "status": "success",
+   "from_block": 25679221,
+   "to_block": 25679340,
+   "blocks_collected": 120,
+   "tx_collected": 46511,
+   "rpc_success_rate": 1.0,
+   "duration_sec": 9.431,
+   "error": null
+  },
+  {
+   "run_id": "run_20260804T042703Z_952afc",
+   "started_at": "2026-08-04T04:27:04+00:00",
+   "finished_at": "2026-08-04T04:27:08+00:00",
+   "status": "success",
+   "from_block": 25679046,
+   "to_block": 25679145,
+   "blocks_collected": 60,
+   "tx_collected": 21497,
+   "rpc_success_rate": 1.0,
+   "duration_sec": 4.793,
+   "error": null
+  },
+  {
+   "run_id": "run_20260804T041507Z_d2e1a5",
+   "started_at": "2026-08-04T04:15:07+00:00",
+   "finished_at": "2026-08-04T04:15:13+00:00",
+   "status": "success",
+   "from_block": 25679006,
+   "to_block": 25679085,
+   "blocks_collected": 80,
+   "tx_collected": 31464,
+   "rpc_success_rate": 1.0,
+   "duration_sec": 6.11,
+   "error": null
+  }
+ ]
+}

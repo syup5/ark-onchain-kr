@@ -1,0 +1,158 @@
+{
+ "available": true,
+ "unique_senders": 127231,
+ "unique_receivers": 56954,
+ "active_addresses": 148772,
+ "tx_per_active_address": 4.0557,
+ "top_senders": [
+  {
+   "address": "0x559432e18b281731c054cd703d4b49872be4ed53",
+   "tx_count": 5082,
+   "value_eth": 0.0
+  },
+  {
+   "address": "0x6872b6630a3afcd3117191a8403c2002e13df7de",
+   "tx_count": 2929,
+   "value_eth": 239.047548
+  },
+  {
+   "address": "0x28c6c06298d514db089934071355e5743bf21d60",
+   "tx_count": 1968,
+   "value_eth": 13753.602192
+  },
+  {
+   "address": "0xde992badd92adaf9146255e9bde6a70770973664",
+   "tx_count": 1598,
+   "value_eth": 0.395707
+  },
+  {
+   "address": "0x21a31ee1afc51d94c2efccaa2092ad1028285549",
+   "tx_count": 1365,
+   "value_eth": 3091.345811
+  },
+  {
+   "address": "0x8d18d00074dd99de3e3f22210b705b9b0a19835a",
+   "tx_count": 1346,
+   "value_eth": 13.457292
+  },
+  {
+   "address": "0xdfd5293d8e347dfe59e90efd55b2956a1343963d",
+   "tx_count": 1272,
+   "value_eth": 6378.881987
+  },
+  {
+   "address": "0x59aab1bd0d26290274398c07b55955c15425e16b",
+   "tx_count": 1264,
+   "value_eth": 0.0
+  },
+  {
+   "address": "0x5565f17657cef60a02295eedaa52d0041ceb52d6",
+   "tx_count": 1067,
+   "value_eth": 0.0
+  },
+  {
+   "address": "0x05ff6964d21e5dae3b1010d5ae0465b3c450f381",
+   "tx_count": 1047,
+   "value_eth": 0.008485
+  }
+ ],
+ "top_receivers": [
+  {
+   "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "tx_count": 52562,
+   "value_eth": 0.0
+  },
+  {
+   "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "tx_count": 23915,
+   "value_eth": 0.0
+  },
+  {
+   "address": "0xdb5645e623ec1df939f6a7fba6b80c14e55d6f3d",
+   "tx_count": 12000,
+   "value_eth": 102.964332
+  },
+  {
+   "address": "0x9be5b8a7314552fa47feb1355cd5b4adc7bb7516",
+   "tx_count": 4907,
+   "value_eth": 1041.181168
+  },
+  {
+   "address": "0x3015e72476e31902cd246e3cd9564e2f8d6dcfb7",
+   "tx_count": 3000,
+   "value_eth": 13.997108
+  },
+  {
+   "address": "0x00005ea00ac477b1030ce78506496e8c2de24bf5",
+   "tx_count": 2832,
+   "value_eth": 0.327341
+  },
+  {
+   "address": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+   "tx_count": 2832,
+   "value_eth": 756.919246
+  },
+  {
+   "address": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "tx_count": 2825,
+   "value_eth": 33.111194
+  },
+  {
+   "address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
+   "tx_count": 2797,
+   "value_eth": 0.0
+  },
+  {
+   "address": "0x307576dd4f73f91bb8c4a2edb762938e8e067d31",
+   "tx_count": 2257,
+   "value_eth": 111.95876
+  }
+ ],
+ "block_producers": [
+  {
+   "address": "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+   "blocks": 633,
+   "share": 0.446718
+  },
+  {
+   "address": "0x396343362be2a4da1ce0c1c210945346fb82aa49",
+   "blocks": 332,
+   "share": 0.234298
+  },
+  {
+   "address": "0xdadb0d80178819f2319190d340ce9a924f783711",
+   "blocks": 143,
+   "share": 0.100917
+  },
+  {
+   "address": "0xfb74767c1ce1aada0a0e114441173b57f8c1571b",
+   "blocks": 124,
+   "share": 0.087509
+  },
+  {
+   "address": "0x7e2a2fa2a064f693f0a55c5639476d913ff12d05",
+   "blocks": 22,
+   "share": 0.015526
+  },
+  {
+   "address": "0x388c818ca8b9251b393131c08a736a67ccb19297",
+   "blocks": 14,
+   "share": 0.00988
+  },
+  {
+   "address": "0x85c2e985a4fb5c3ff25ee27ee424abd851e4cb33",
+   "blocks": 14,
+   "share": 0.00988
+  },
+  {
+   "address": "0xd87f3d6c5624e8b02be13c2c92f8511b88b94d96",
+   "blocks": 13,
+   "share": 0.009174
+  }
+ ],
+ "producer_count": 95,
+ "producer_hhi": 2729.32,
+ "producer_hhi_grade": "높음(집중)",
+ "producer_top1_share": 0.446718,
+ "note_ko": "활성 주소는 고유 발신·수신 주소의 합집합이며, 1 주소 = 1 사용자를 의미하지 않는다. HHI는 점유율(%) 제곱합(0~10,000)으로 값이 클수록 집중도가 높다."
+}

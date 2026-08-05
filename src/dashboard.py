@@ -287,6 +287,34 @@ function redrawAll(){
   location.reload();
 }
 
+/* ISO8601 → KST 표기. 파싱 불가 시 원문을 그대로 돌려준다. */
+function fmtKST(iso){
+  if(!iso) return null;
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return String(iso);
+  const p = {};
+  for(const {type, value} of new Intl.DateTimeFormat('en-CA', {
+        timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+      }).formatToParts(d)) p[type] = value;
+  const hh = p.hour === '24' ? '00' : p.hour;
+  return p.year+'-'+p.month+'-'+p.day+' '+hh+':'+p.minute+':'+p.second+' KST';
+}
+/* 헤더 메타(대상 체인·수집 구간·생성 시각)를 실제 응답 값으로 교체.
+   빌드 시점 값은 폴백으로 남겨 두고, 데이터가 오면 그때 덮어쓴다. */
+function applyMeta(d){
+  if(!d) return;
+  const set = (id, v) => {
+    const el = document.getElementById(id);
+    if(el && v) el.textContent = v;
+  };
+  const c = d.chain || {}, r = d.range || {};
+  if(c.name_ko && c.chain_id != null) set('meta-chain', c.name_ko+' (chainId '+c.chain_id+')');
+  if(r.from_block != null && r.to_block != null)
+    set('meta-range', '#'+Number(r.from_block).toLocaleString()+' ~ #'+Number(r.to_block).toLocaleString());
+  set('meta-built', fmtKST(d.generated_at));
+}
+
 /* 데이터 로딩: API 우선 → 실패 시 내장 스냅샷 폴백 */
 async function loadData(){
   const badge = document.getElementById('src-badge');
@@ -297,9 +325,11 @@ async function loadData(){
     const s = await fetch(API_BASE + '/metrics/series/blocks?limit=500', {cache:'no-store'});
     j.__series = s.ok ? (await s.json()).items : SNAPSHOT.__series;
     if(badge){ badge.className='pill live'; badge.textContent='실시간 API 연결됨'; }
+    applyMeta(j);
     return j;
   }catch(e){
     if(badge){ badge.className='pill snap'; badge.textContent='내장 스냅샷 표시 중'; }
+    applyMeta(SNAPSHOT);
     return SNAPSHOT;
   }
 }
@@ -371,9 +401,10 @@ def _shell(filename: str, title: str, subtitle: str, body: str, page_js: str,
     <p>{subtitle}</p>
     <div class="meta-row">
       <span class="pill" id="src-badge">데이터 불러오는 중…</span>
-      <span>대상 체인 · <b>이더리움 메인넷 (chainId 1)</b></span>
-      <span>수집 구간 · <b>#{rng.get('from_block', 0):,} ~ #{rng.get('to_block', 0):,}</b></span>
-      <span>생성 시각 · {built}</span>
+      
+      <span>대상 체인 · <b id="meta-chain">이더리움 메인넷 (chainId 1)</b></span>
+      <span>수집 구간 · <b id="meta-range">#{rng.get('from_block', 0):,} ~ #{rng.get('to_block', 0):,}</b></span>
+      <span>생성 시각 · <span id="meta-built">{built}</span></span>
     </div>
   </div>
   {body}

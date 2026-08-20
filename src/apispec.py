@@ -21,7 +21,7 @@ from importlib import import_module
 _SRC = Path(__file__).resolve().parent
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
-_M = lambda n: import_module(next(p.stem for p in _SRC.glob(f"*_{n}.py")))  # noqa: E731
+_M = lambda n: import_module(next(p.stem for p in _SRC.glob(f"*{n}.py")))  # noqa: E731
 
 cfg = _M("config")
 

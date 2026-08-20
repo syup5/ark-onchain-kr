@@ -22,7 +22,7 @@ from importlib import import_module
 _SRC = Path(__file__).resolve().parent
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
-_M = lambda n: import_module(next(p.stem for p in _SRC.glob(f"*_{n}.py")))  # noqa: E731
+_M = lambda n: import_module(next(p.stem for p in _SRC.glob(f"*{n}.py")))  # noqa: E731
 
 cfg = _M("config")
 
@@ -56,8 +56,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \\
   CMD curl -fsS http://localhost:{PORT}/health || exit 1
 
 # 기동 시 지표 스냅샷이 없으면 1회 수집 후 서버 기동
-CMD ["sh","-c","python {SRC_REL}/*_run_pipeline.py --window 60 || true; \\
-     python -c \\"import glob,runpy,sys; sys.argv=['api']; runpy.run_path(glob.glob('{SRC_REL}/*_api_server.py')[0], run_name='__main__')\\""]
+CMD ["sh","-c","python {SRC_REL}/*run_pipeline.py --window 60 || true; \\
+     python -c \\"import glob,runpy,sys; sys.argv=['api']; runpy.run_path(glob.glob('{SRC_REL}/*api_server.py')[0], run_name='__main__')\\""]
 """
 
 COMPOSE = f"""services:
@@ -97,7 +97,7 @@ COMPOSE = f"""services:
       TZ: "Asia/Seoul"
     volumes:
       - ark-onchain-data:/app/data
-    entrypoint: ["sh","-c","while true; do python {SRC_REL}/*_run_pipeline.py --window 60; sleep 600; done"]
+    entrypoint: ["sh","-c","while true; do python {SRC_REL}/*run_pipeline.py --window 60; sleep 600; done"]
 
 volumes:
   ark-onchain-data:
@@ -176,7 +176,7 @@ WorkingDirectory=/opt/ark-onchain
 Environment=ARKA_API_HOST=0.0.0.0
 Environment=ARKA_API_PORT={PORT}
 Environment=TZ=Asia/Seoul
-ExecStart=/opt/ark-onchain/.venv/bin/python -c "import glob,runpy,sys; sys.argv=['api']; runpy.run_path(glob.glob('{SRC_REL}/*_api_server.py')[0], run_name='__main__')"
+ExecStart=/opt/ark-onchain/.venv/bin/python -c "import glob,runpy,sys; sys.argv=['api']; runpy.run_path(glob.glob('{SRC_REL}/*api_server.py')[0], run_name='__main__')"
 Restart=always
 RestartSec=5
 StandardOutput=journal
@@ -190,7 +190,7 @@ CRON = f"""# 과업 A · 증분 수집 및 유지보수 점검 스케줄
 # 설치:  crontab -u arkapp /opt/ark-onchain/deploy/*_crontab
 
 # 10분마다 증분 수집 + 지표 재산출 + 대시보드 갱신
-*/10 * * * * cd /opt/ark-onchain && .venv/bin/python {SRC_REL}/*_run_pipeline.py --window 60 >> /var/log/ark-onchain/pipeline.log 2>&1
+*/10 * * * * cd /opt/ark-onchain && .venv/bin/python {SRC_REL}/*run_pipeline.py --window 60 >> /var/log/ark-onchain/pipeline.log 2>&1
 
 # 매일 09:00 유지보수 점검 및 리포트 갱신
 0 9 * * * cd /opt/ark-onchain && .venv/bin/python {SRC_REL}/*_monitor.py >> /var/log/ark-onchain/monitor.log 2>&1
@@ -245,7 +245,7 @@ sudo -u arkapp git clone <저장소> /opt/ark-onchain
 cd /opt/ark-onchain
 sudo -u arkapp python3 -m venv .venv
 sudo -u arkapp .venv/bin/pip install -r requirements.txt
-sudo -u arkapp .venv/bin/python {SRC_REL}/*_run_pipeline.py
+sudo -u arkapp .venv/bin/python {SRC_REL}/*run_pipeline.py
 
 sudo cp deploy/*_ark-onchain.service /etc/systemd/system/ark-onchain.service
 sudo systemctl daemon-reload && sudo systemctl enable --now ark-onchain
